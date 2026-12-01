@@ -1,0 +1,487 @@
+@charset "UTF-8";
+
+/* =========================================
+   色のルール（ここだけ変えれば全体の印象が変わる）
+   温かみのあるナチュラル系：ブラウン × ベージュ
+   セクションごとに背景色を変えて「帯」を作る
+========================================= */
+:root {
+  --color-bg-light: #efebe5;    /* 背景①：明るいグレージュ（自己紹介・連絡先） */
+  --color-bg-beige: #eadfd3;    /* 背景②：ベージュ（作品） */
+  --color-brown: #9a6b48;       /* 背景③：ブラウン（できること・フッター） */
+  --color-wave: #e6d2bb;        /* ブラウンの上の波形：淡いベージュ */
+  --color-taupe: #b39478;       /* 区切りの帯：トープ */
+  --color-on-brown: #fbf5ee;    /* ブラウンの上に載せる文字 */
+  --color-surface: #fffaf4;     /* カード・ボックス：クリーム */
+  --color-text: #4a3a2e;        /* 文字：こげ茶 */
+  --color-text-sub: #857262;    /* 補足文字 */
+  --color-accent: #9a6b48;      /* 強調：ブラウン（線・ボタン） */
+  --color-accent-soft: #e6d6c4; /* 強調の淡い版（タグ） */
+  --color-accent-text: #8a5a35; /* 強調文字：濃いめブラウン */
+  --color-border: #e3d8cb;      /* 線：淡いベージュ */
+  --color-muted: #cdbfb0;       /* 「できないこと」用 */
+  --shadow-card: 0 6px 20px rgba(90, 55, 35, 0.15);
+}
+
+/* ---------- 全体 ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;   /* メニューを押したときにゆっくり移動 */
+  scroll-padding-top: 80px;  /* 固定ヘッダーに見出しが隠れないように */
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--color-text);
+  background-color: var(--color-bg-light);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.section__title {
+  margin-bottom: 40px;
+  font-size: 28px;
+  text-align: center;
+  letter-spacing: 0.12em;
+  color: var(--color-brown);
+}
+
+/* 見出しの下に強調色の短い線 */
+.section__title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin: 12px auto 0;
+  border-radius: 2px;
+  background-color: var(--color-accent);
+}
+
+/* ---------- 1. ヘッダー ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgba(239, 235, 229, 0.95);
+  border-bottom: 1px solid #ddd3c7;
+}
+
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px 24px;
+}
+
+.header__name {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.header__role {
+  display: block;
+  font-size: 13px;
+  color: var(--color-accent-text);
+}
+
+.header__nav ul {
+  display: flex;
+  gap: 28px;
+}
+
+.header__nav a {
+  font-size: 15px;
+}
+
+.header__nav a:hover {
+  color: var(--color-accent-text);
+}
+
+/* ---------- 2. 自己紹介 ---------- */
+.about {
+  padding: 100px 0;
+  text-align: center;
+  background-color: var(--color-bg-light);
+}
+
+.about__catch {
+  margin-bottom: 32px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  color: var(--color-brown);
+}
+
+/* 本文の左に細い縦線（参考デザインのアクセント） */
+.about__body {
+  display: inline-block;
+  padding-left: 20px;
+  text-align: left;
+  border-left: 2px solid var(--color-taupe);
+}
+
+.about__body p + p {
+  margin-top: 8px;
+}
+
+/* ---------- 3. できること ---------- */
+/* ブラウンの帯＋右下に淡いベージュの波形 */
+.skills {
+  background-color: var(--color-brown);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cpath fill='%23e6d2bb' d='M400 20 C330 30 330 120 270 180 C215 235 130 270 0 300 L400 300 Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: 60% 100%;
+}
+
+.skills .section__title {
+  color: var(--color-on-brown);
+}
+
+.skills .section__title::after {
+  background-color: var(--color-wave);
+}
+
+.skills__wrap {
+  display: flex;
+  gap: 24px;
+}
+
+.skills__box {
+  flex: 2;
+  padding: 32px;
+  background-color: var(--color-surface);
+  border-top: 4px solid var(--color-accent);
+  border-radius: 4px;
+  box-shadow: var(--shadow-card);
+}
+
+.skills__box--no {
+  flex: 1;
+  border-top-color: var(--color-muted);
+}
+
+.skills__heading {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.skills__list li {
+  position: relative;
+  padding-left: 1.4em;
+}
+
+.skills__list li + li {
+  margin-top: 8px;
+}
+
+/* 行頭のチェックマーク */
+.skills__list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--color-accent-text);
+  font-weight: 700;
+}
+
+.skills__box--no .skills__list li::before {
+  content: "－";
+  color: var(--color-text-sub);
+}
+
+/* ---------- 4. 作品 ---------- */
+.works {
+  background-color: var(--color-bg-beige);
+  border-bottom: 56px solid var(--color-taupe);  /* 下にトープの帯 */
+}
+
+.works__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;  /* PC は2列 */
+  gap: 32px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.card__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;  /* 画面の上（ファーストビュー）を見せる */
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px;
+}
+
+.card__label {
+  font-size: 12px;
+  color: var(--color-accent-text);
+  font-weight: 700;
+}
+
+.card__title {
+  margin: 4px 0 8px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.card__subtitle {
+  margin-top: 16px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: var(--color-text-sub);
+}
+
+.card__list {
+  font-size: 15px;
+}
+
+.card__list li {
+  position: relative;
+  padding-left: 1em;
+}
+
+.card__list li::before {
+  content: "・";
+  position: absolute;
+  left: 0;
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card__tags li {
+  padding: 2px 12px;
+  font-size: 13px;
+  background-color: var(--color-accent-soft);
+  border-radius: 2px;
+}
+
+.card__links {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;   /* ボタンをカードの一番下にそろえる */
+  padding-top: 24px;
+}
+
+.card__link {
+  display: inline-block;
+  padding: 10px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-on-brown);
+  background-color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  border-radius: 2px;
+}
+
+.card__link--sub {
+  color: var(--color-accent-text);
+  background-color: var(--color-surface);
+}
+
+.card__link:hover {
+  opacity: 0.8;
+}
+
+/* ---------- 5. 連絡先 ---------- */
+.contact {
+  text-align: center;
+  background-color: var(--color-bg-light);
+}
+
+.contact__text {
+  margin-bottom: 24px;
+}
+
+.contact__list {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.contact__btn {
+  display: inline-block;
+  min-width: 200px;
+  padding: 14px 24px;
+  font-weight: 700;
+  color: var(--color-accent-text);
+  background-color: var(--color-surface);
+  letter-spacing: 0.08em;
+  border: 2px solid var(--color-accent);
+  border-radius: 2px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.contact__btn:hover {
+  color: var(--color-on-brown);
+  background-color: var(--color-accent);
+}
+
+/* ---------- 6. フッター ---------- */
+.footer {
+  padding: 32px 0;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 0.08em;
+  color: var(--color-on-brown);
+  background-color: var(--color-brown);
+  /* 上下に細い線を2本引いて、参考デザインのフッター風に */
+  background-image:
+    linear-gradient(rgba(251, 245, 238, 0.35), rgba(251, 245, 238, 0.35)),
+    linear-gradient(rgba(251, 245, 238, 0.35), rgba(251, 245, 238, 0.35));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 10px, 0 calc(100% - 10px);
+}
+
+/* =========================================
+   スマホ（幅 767px 以下）
+========================================= */
+@media (max-width: 767px) {
+
+  html {
+    scroll-padding-top: 110px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .section__title {
+    margin-bottom: 28px;
+    font-size: 24px;
+  }
+
+  /* ヘッダー：名前の下にメニューを並べる */
+  .header__inner {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  .header__logo {
+    text-align: center;
+  }
+
+  .header__nav ul {
+    gap: 20px;
+  }
+
+  .header__nav a {
+    font-size: 14px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .about {
+    padding: 64px 0;
+  }
+
+  /* 波形：スマホは下の方に小さめに */
+  .skills {
+    background-size: 90% 45%;
+  }
+
+  .works {
+    border-bottom-width: 32px;
+  }
+
+  .about__catch {
+    font-size: 22px;
+  }
+
+  .about__body {
+    text-align: left;
+  }
+
+  /* できること：縦に並べる */
+  .skills__wrap {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .skills__box {
+    padding: 24px 20px;
+  }
+
+  /* 作品：スマホは1列 */
+  .works__list {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .card__body {
+    padding: 20px;
+  }
+
+  /* 連絡先：ボタンを縦に並べる */
+  .contact__list {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact__btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
